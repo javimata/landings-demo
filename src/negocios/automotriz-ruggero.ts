@@ -7,7 +7,7 @@ export const negocio = {
   plantilla: 'taller',
   nombre: 'Automotriz Ruggero',
   giro: 'Taller mecánico',
-  titular: 'Sabes qué tiene tu auto antes de pagar un peso.',
+  titular: 'Sabes qué tiene tu auto antes de repararlo.',
   lema: 'Mecánica general y diagnóstico de fallas. Te mandamos video de lo que encontramos y te explicamos cada reparación.',
   telefono: '33 3404 3206',
   telefonoIntl: '+523334043206',
