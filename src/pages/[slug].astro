@@ -1,0 +1,16 @@
+---
+import { negocios } from '../negocios';
+import Veterinaria from '../plantillas/Veterinaria.astro';
+
+// Una plantilla por giro. Para un giro nuevo, crea su plantilla y agrégala aquí.
+const plantillas = { veterinaria: Veterinaria } as const;
+
+export function getStaticPaths() {
+  return negocios.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+
+const { n } = Astro.props;
+const Plantilla = plantillas[n.plantilla as keyof typeof plantillas];
+if (!Plantilla) throw new Error(`No hay plantilla "${n.plantilla}" para ${n.slug}`);
+---
+<Plantilla n={n} />
