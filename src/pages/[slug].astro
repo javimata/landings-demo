@@ -1,9 +1,10 @@
 ---
 import { negocios } from '../negocios';
 import Veterinaria from '../plantillas/Veterinaria.astro';
+import Taller from '../plantillas/Taller.astro';
 
 // Una plantilla por giro. Para un giro nuevo, crea su plantilla y agrégala aquí.
-const plantillas = { veterinaria: Veterinaria } as const;
+const plantillas = { veterinaria: Veterinaria, taller: Taller } as const;
 
 export function getStaticPaths() {
   return negocios.map((n) => ({ params: { slug: n.slug }, props: { n } }));

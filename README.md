@@ -15,8 +15,9 @@ Propuestas de diseño de sitios de una página para prospectos. Un proyecto Astr
 
 ## Plantillas por giro
 
-- `src/plantillas/Veterinaria.astro` (plantilla `veterinaria`).
-- Para otro giro (taller, dentista): copia una plantilla, ajústala y regístrala en `src/pages/[slug].astro`.
+- `src/plantillas/Veterinaria.astro` (plantilla `veterinaria`). Ejemplo: `src/negocios/rockys-house.ts`.
+- `src/plantillas/Taller.astro` (plantilla `taller`). Ejemplo: `src/negocios/automotriz-ruggero.ts`. Campos extra: `titular`, `calle`, `horasJs` (horario en minutos para el aviso de abierto/cerrado) y `proceso` (pasos de cómo trabajan).
+- Para otro giro (dentista, por ejemplo): copia una plantilla, ajústala y regístrala en `src/pages/[slug].astro`.
 
 ## Local
 
