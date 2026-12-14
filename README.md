@@ -17,7 +17,19 @@ Propuestas de diseño de sitios de una página para prospectos. Un proyecto Astr
 
 - `src/plantillas/Veterinaria.astro` (plantilla `veterinaria`). Ejemplo: `src/negocios/rockys-house.ts`.
 - `src/plantillas/Taller.astro` (plantilla `taller`). Ejemplo: `src/negocios/automotriz-ruggero.ts`. Campos extra: `titular`, `calle`, `horasJs` (horario en minutos para el aviso de abierto/cerrado) y `proceso` (pasos de cómo trabajan).
-- Para otro giro (dentista, por ejemplo): copia una plantilla, ajústala y regístrala en `src/pages/[slug].astro`.
+- `src/plantillas/Dentista.astro` (plantilla `dentista`). Ejemplo: `src/negocios/dental-ad.ts`. Campos extra: `accesibilidad` y `horario24Confirmado`.
+- Para otro giro: copia una plantilla, ajústala y regístrala en `src/pages/[slug].astro`.
+
+## Fotos
+
+Las fotos están en `public/fotos/` (no se enlazan desde otro sitio). Son de Pixabay, con la [licencia de contenido de Pixabay](https://pixabay.com/service/license-summary/): uso comercial sin atribución obligatoria. Cuando el negocio mande fotos suyas, reemplaza el archivo con el mismo nombre.
+
+| Archivo | Pixabay | Autor |
+| --- | --- | --- |
+| `dentista-tratamiento.webp` | [2530990](https://pixabay.com/photos/2530990/) | drshohmelian |
+| `dentista-consultorio.webp` | [2584260](https://pixabay.com/photos/2584260/) | StockSnap |
+| `veterinaria-estetica.webp` | [6877281](https://pixabay.com/photos/6877281/) | alektas |
+| `taller-motor.webp` | [3691962](https://pixabay.com/photos/3691962/) | DokaRyan |
 
 ## Local
 

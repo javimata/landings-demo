@@ -13,6 +13,10 @@ const iconos: Record<string, string> = {
 const msg = encodeURIComponent(`Hola ${n.nombre}, quiero agendar una cita para mi perro.`);
 const waUrl = `https://wa.me/${n.whatsapp}?text=${msg}`;
 const telUrl = `tel:${n.telefonoIntl}`;
+// Fotos de Pixabay guardadas en public/fotos (ver README).
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const foto = (f: string) => `${base}/fotos/${f}`;
+const mapaEmbed = `https://www.google.com/maps?q=${n.lat},${n.lng}&z=16&output=embed`;
 const hayEjemplos = n.servicios.some((s) => s.ejemplo);
 ---
 <!DOCTYPE html>
@@ -26,7 +30,7 @@ const hayEjemplos = n.servicios.some((s) => s.ejemplo);
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ffc83d'/%3E%3Ccircle cx='32' cy='40' r='11' fill='%231c1410'/%3E%3Ccircle cx='18' cy='26' r='6' fill='%231c1410'/%3E%3Ccircle cx='46' cy='26' r='6' fill='%231c1410'/%3E%3Ccircle cx='26' cy='15' r='5' fill='%231c1410'/%3E%3Ccircle cx='38' cy='15' r='5' fill='%231c1410'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -57,43 +61,8 @@ const hayEjemplos = n.servicios.some((s) => s.ejemplo);
       </div>
       <p class="abierto" id="abierto">Lunes a viernes 10:00 a 19:00 · Sábado 10:00 a 16:00</p>
     </div>
-    <figure class="hero-art" aria-label="Ilustración de un perro feliz en la tina con burbujas">
-      <svg viewBox="0 0 400 380" role="img" aria-hidden="true">
-        <circle cx="200" cy="190" r="170" fill="#fff" opacity=".55"/>
-        <g class="burbujas" fill="#fff" stroke="#1c1410" stroke-width="3">
-          <circle cx="70" cy="110" r="18"/><circle cx="100" cy="70" r="10"/><circle cx="330" cy="90" r="22"/>
-          <circle cx="300" cy="50" r="9"/><circle cx="345" cy="150" r="11"/><circle cx="55" cy="170" r="9"/>
-        </g>
-        <!-- orejas -->
-        <path d="M128 132c-30 10-42 52-26 86 14 4 28-20 34-46z" fill="#7a4a2a" stroke="#1c1410" stroke-width="4"/>
-        <path d="M272 132c30 10 42 52 26 86-14 4-28-20-34-46z" fill="#7a4a2a" stroke="#1c1410" stroke-width="4"/>
-        <!-- cabeza -->
-        <ellipse cx="200" cy="170" rx="82" ry="76" fill="#d99a5b" stroke="#1c1410" stroke-width="4"/>
-        <ellipse cx="200" cy="200" rx="46" ry="36" fill="#f3d3a8"/>
-        <!-- espuma en la cabeza -->
-        <g fill="#fff" stroke="#1c1410" stroke-width="3">
-          <circle cx="160" cy="100" r="20"/><circle cx="190" cy="88" r="24"/><circle cx="224" cy="92" r="20"/><circle cx="248" cy="106" r="15"/>
-        </g>
-        <!-- ojos y nariz -->
-        <circle cx="172" cy="160" r="9" fill="#1c1410"/><circle cx="228" cy="160" r="9" fill="#1c1410"/>
-        <circle cx="175" cy="157" r="3" fill="#fff"/><circle cx="231" cy="157" r="3" fill="#fff"/>
-        <ellipse cx="200" cy="186" rx="15" ry="11" fill="#1c1410"/>
-        <path d="M200 197v10M184 210c8 10 24 10 32 0" fill="none" stroke="#1c1410" stroke-width="4" stroke-linecap="round"/>
-        <path d="M196 214c0 14 12 14 12 0" fill="#ff4d4d" stroke="#1c1410" stroke-width="3"/>
-        <!-- tina -->
-        <path d="M60 244h280l-18 80a24 24 0 0 1-23 19H101a24 24 0 0 1-23-19z" fill="#3f8fe0" stroke="#1c1410" stroke-width="4"/>
-        <rect x="50" y="232" width="300" height="22" rx="11" fill="#fff" stroke="#1c1410" stroke-width="4"/>
-        <g fill="#fff" stroke="#1c1410" stroke-width="3">
-          <circle cx="92" cy="230" r="16"/><circle cx="124" cy="222" r="20"/><circle cx="276" cy="222" r="20"/><circle cx="308" cy="230" r="16"/>
-        </g>
-        <path d="M110 343v18M290 343v18" stroke="#1c1410" stroke-width="6" stroke-linecap="round"/>
-        <!-- patitas -->
-        <ellipse cx="150" cy="236" rx="22" ry="14" fill="#d99a5b" stroke="#1c1410" stroke-width="4"/>
-        <ellipse cx="250" cy="236" rx="22" ry="14" fill="#d99a5b" stroke="#1c1410" stroke-width="4"/>
-        <!-- estetoscopio -->
-        <path d="M320 250c0 40 40 40 40 0v-40" fill="none" stroke="#1c1410" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="360" cy="204" r="10" fill="#ff4d4d" stroke="#1c1410" stroke-width="4"/>
-      </svg>
+    <figure class="hero-foto">
+      <img src={foto('veterinaria-estetica.webp')} width="1200" height="674" alt="Perro pequeño recién bañado en la mesa de estética">
     </figure>
   </div>
 </section>
@@ -170,20 +139,9 @@ const hayEjemplos = n.servicios.some((s) => s.ejemplo);
         <a class="btn linea" href={telUrl}>{n.telefono}</a>
       </div>
     </div>
-    <a class="mapa" href={n.mapsUrl} target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
-      <svg viewBox="0 0 400 300" aria-hidden="true">
-        <rect width="400" height="300" fill="#eef3f6"/>
-        <path d="M0 210L400 150M120 0l40 300M0 70h400M300 0l-30 300" stroke="#fff" stroke-width="22"/>
-        <path d="M0 210L400 150M120 0l40 300M0 70h400M300 0l-30 300" stroke="#d5dee5" stroke-width="2" stroke-dasharray="8 8"/>
-        <rect x="190" y="90" width="70" height="40" rx="6" fill="#cfe8c9"/>
-        <rect x="20" y="100" width="80" height="80" rx="6" fill="#dfe6ec"/>
-        <rect x="320" y="190" width="70" height="90" rx="6" fill="#dfe6ec"/>
-        <text x="210" y="176" font-family="Nunito, sans-serif" font-size="13" fill="#53616b" transform="rotate(-8 210 176)">Av. Rafael Sanzio</text>
-        <path d="M228 150c0-22-34-22-34 0 0 16 17 34 17 34s17-18 17-34z" fill="#ff4d4d" stroke="#1c1410" stroke-width="3"/>
-        <circle cx="211" cy="150" r="6" fill="#fff"/>
-      </svg>
-      <span>Ver en Google Maps</span>
-    </a>
+    <div class="mapa">
+      <iframe src={mapaEmbed} title={`Mapa de ${n.nombre}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
   </div>
 </section>
 </main>
@@ -200,82 +158,79 @@ const hayEjemplos = n.servicios.some((s) => s.ejemplo);
 </a>
 
 <style is:global>
-:root{color-scheme:light;--sol:#ffc83d;--tinta:#1c1410;--rojo:#ff4d4d;--cielo:#3f8fe0;--papel:#fffaf0;--gris:#5a4d45}
+:root{color-scheme:light;--sol:#f6b73c;--tinta:#2a211b;--rojo:#e8604c;--cielo:#3f8fe0;--papel:#fffaf3;--crema:#fbf1e1;--gris:#6b5d53;--linea:#ecdfcc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(38px,6vw,60px);font-weight:700}
-h2{font-size:clamp(30px,4.2vw,44px);font-weight:600}
-h3{font-size:21px;font-weight:600}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.6vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.8vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
 a{color:inherit}
+img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .demo{background:var(--tinta);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
-.top{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:2px solid var(--tinta)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,250,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
 .nav{display:flex;align-items:center;gap:16px;height:64px}
-.logo{font:700 22px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.huella{width:28px;height:28px;border-radius:50%;background:var(--sol);border:2px solid var(--tinta);box-shadow:inset 0 -6px 0 var(--tinta)}
-nav{display:flex;gap:18px}
-nav a{text-decoration:none;font-weight:700}
-nav a:hover{text-decoration:underline}
+.logo{font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.huella{width:28px;height:28px;border-radius:50%;background:var(--sol);box-shadow:inset 0 -6px 0 rgba(42,33,27,.18)}
+nav{display:flex;gap:20px}
+nav a{text-decoration:none;font-weight:700;color:var(--gris)}
+nav a:hover{color:var(--tinta)}
 @media (max-width:720px){nav{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--tinta);color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--tinta);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cielo);outline-offset:3px}
-.btn.chico{min-height:44px;padding:0 18px}
-.btn.wa{background:#25d366;color:var(--tinta)}
-.btn.linea{background:transparent;color:var(--tinta)}
-.hero{background:var(--sol);border-bottom:2px solid var(--tinta)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;padding-block:40px 32px}
-.rating{display:inline-block;background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--tinta);color:#fff;font-weight:800;text-decoration:none;border:1px solid var(--tinta);transition:box-shadow .15s,filter .15s}
+.btn:hover{box-shadow:0 6px 18px rgba(42,33,27,.2);filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.carrusel:focus-visible{outline:3px solid var(--cielo);outline-offset:3px}
+.btn.chico{min-height:42px;padding:0 18px}
+.btn.wa{background:#25d366;border-color:#25d366;color:#08311a}
+.btn.linea{background:#fff;color:var(--tinta);border-color:var(--linea)}
+.hero{background:linear-gradient(180deg,var(--crema),var(--papel))}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px;padding-block:48px 56px}
+.rating{display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px;margin:0 0 18px;box-shadow:0 1px 2px rgba(42,33,27,.06)}
 .estrellas{color:#e8a200;letter-spacing:1px}
-.lead{font-size:19px;max-width:34em;margin:0 0 24px}
+.lead{font-size:19px;color:var(--gris);max-width:34em;margin:0 0 24px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.abierto{font-size:15px;font-weight:700;margin:18px 0 0}
-.hero-art{margin:0}
-.hero-art svg{width:100%;height:auto;display:block}
-.burbujas circle{animation:flota 4s ease-in-out infinite alternate}
-.burbujas circle:nth-child(2n){animation-duration:5.5s}
-@keyframes flota{to{transform:translateY(-12px)}}
-@media (max-width:760px){.hero-in{grid-template-columns:1fr;padding-top:28px}.hero-art{order:-1;max-width:330px;margin:0 auto}}
-section{padding-block:64px}
-.sub{font-size:19px;color:var(--gris);margin:0 0 32px;max-width:36em}
+.abierto{font-size:15px;font-weight:700;color:var(--gris);margin:18px 0 0}
+.hero-foto{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 50px rgba(42,33,27,.2)}
+.hero-foto img{width:100%;height:100%;object-fit:cover}
+@media (max-width:800px){.hero-in{grid-template-columns:1fr;gap:24px;padding-top:20px}.hero-foto{order:-1;aspect-ratio:16/10}}
+section{padding-block:68px}
+.sub{font-size:18px;color:var(--gris);margin:0 0 32px;max-width:36em}
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.serv{background:#fff;border:2px solid var(--tinta);border-radius:20px;padding:22px}
-.serv svg{width:48px;height:48px;fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;background:var(--sol);border-radius:14px;padding:6px;margin-bottom:12px}
+.serv{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(42,33,27,.05)}
+.serv svg{width:46px;height:46px;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;background:var(--crema);border-radius:12px;padding:7px;margin-bottom:12px}
 .serv p{margin:0;color:var(--gris)}
-.tag{font:700 12px Nunito,sans-serif;background:var(--rojo);color:#fff;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.tag{font-size:12px;font-weight:700;background:#fff4e0;color:#8a5a00;border:1px solid #f3d9a6;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
 .nota{font-size:14px;color:var(--gris);margin:18px 0 0}
-.opiniones{background:var(--tinta);color:#fff}
+.opiniones{background:var(--crema)}
 .op-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
 .big{display:flex;align-items:center;gap:12px;margin:0}
-.big strong{font:700 64px/1 Fredoka,sans-serif;color:var(--sol)}
-.big span{font-size:15px;line-height:1.3}
-.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.cita{flex:0 0 min(88%,400px);scroll-snap-align:start;margin:0;background:#2b211c;border:2px solid var(--sol);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
-.cita p{margin:0 0 16px;font-size:18px}
-.cita footer{color:var(--sol);font-weight:700;font-size:14px}
-.agendar{background:var(--rojo);color:#fff;border-block:2px solid var(--tinta)}
-.ag-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-.ag-in p{font-size:19px;margin:0}
-.form{background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:20px;padding:22px;display:grid;gap:14px}
+.big strong{font-size:58px;line-height:1;font-weight:800;color:var(--tinta)}
+.big span{font-size:15px;line-height:1.35;color:var(--gris)}
+.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.cita{flex:0 0 min(88%,400px);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(42,33,27,.05)}
+.cita p{margin:0 0 16px;font-size:17px}
+.cita footer{color:var(--gris);font-weight:700;font-size:14px}
+.agendar{background:var(--tinta);color:#fff}
+.ag-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.ag-in p{font-size:18px;color:#e5d9cc;margin:0}
+.form{background:#fff;color:var(--tinta);border-radius:18px;padding:24px;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .form label{display:grid;gap:6px;font-weight:800;font-size:15px}
-.form input,.form select{font:16px Nunito,sans-serif;min-height:48px;padding:0 14px;border:2px solid var(--tinta);border-radius:12px;background:#fff;color:var(--tinta)}
-@media (max-width:760px){.ag-in{grid-template-columns:1fr}}
-.vis-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.dir{font-size:19px;font-weight:700;margin:0 0 16px}
+.form input,.form select{font:16px Nunito,sans-serif;min-height:48px;padding:0 14px;border:1px solid #d9cbb8;border-radius:10px;background:#fff;color:var(--tinta)}
+@media (max-width:800px){.ag-in{grid-template-columns:1fr}}
+.vis-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.dir{font-size:18px;font-weight:700;margin:0 0 16px}
 .horario{border-collapse:collapse;margin:0 0 24px;width:100%;max-width:380px}
-.horario th,.horario td{text-align:left;padding:10px 0;border-bottom:2px dashed #e3d6c4}
-.horario td{text-align:right;font-weight:700}
-.mapa{display:block;position:relative;border:2px solid var(--tinta);border-radius:20px;overflow:hidden;text-decoration:none}
-.mapa svg{display:block;width:100%;height:auto}
-.mapa span{position:absolute;left:14px;bottom:14px;background:var(--tinta);color:#fff;font-weight:800;padding:8px 14px;border-radius:999px;font-size:15px}
-@media (max-width:760px){.vis-in{grid-template-columns:1fr}}
-.pie{background:var(--sol);border-top:2px solid var(--tinta);padding:28px 0 96px;font-size:15px}
+.horario th,.horario td{text-align:left;padding:10px 0;border-bottom:1px solid var(--linea);font-weight:600}
+.horario td{text-align:right;font-weight:800}
+.mapa{border-radius:18px;overflow:hidden;border:1px solid var(--linea);aspect-ratio:4/3;background:var(--crema)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:800px){.vis-in{grid-template-columns:1fr}}
+.pie{background:var(--crema);border-top:1px solid var(--linea);padding:28px 0 96px;font-size:15px;color:var(--gris)}
 .pie p{margin:4px 0}
-.flotante{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;border:2px solid var(--tinta);box-shadow:0 6px 0 var(--tinta);z-index:6}
-.flotante svg{width:32px;height:32px}
+.flotante{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:6}
+.flotante svg{width:30px;height:30px}
 </style>
 
 <script is:inline define:vars={{ numero: n.whatsapp, nombre: n.nombre, horario: [[1,10,19],[2,10,19],[3,10,19],[4,10,19],[5,10,19],[6,10,16]] }}>

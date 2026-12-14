@@ -1,0 +1,300 @@
+---
+const { n } = Astro.props;
+
+// Fotos de Pixabay guardadas en public/fotos (ver README).
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const foto = (f: string) => `${base}/fotos/${f}`;
+
+const iconos: Record<string, string> = {
+  revision: '<circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/>',
+  diente: '<path d="M14 8c-5 0-8 4-8 10 0 7 3 10 4 16s2 8 4 8 3-4 4-9 3-6 6-6 4 1 6 6 2 9 4 9 3-2 4-8 4-9 4-16c0-6-3-10-8-10-4 0-6 2-10 2s-6-2-10-2z"/>',
+  resina: '<path d="M14 8c-5 0-8 4-8 10 0 7 3 10 4 16s2 8 4 8 3-4 4-9 3-6 6-6 4 1 6 6 2 9 4 9 3-2 4-8 4-9 4-16c0-6-3-10-8-10-4 0-6 2-10 2s-6-2-10-2z"/><path d="M19 18h10"/>',
+  urgencia: '<circle cx="24" cy="24" r="17"/><path d="M24 14v11l7 4"/>',
+  limpieza: '<path d="M10 38l18-18M24 16l8 8M28 12l8 8 4-4-8-8z"/><path d="M8 12l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"/>',
+  extraccion: '<path d="M16 6l6 14M32 6l-6 14M18 22h12l-2 18h-8z"/>',
+};
+
+const msg = encodeURIComponent(`Hola ${n.nombre}, quiero agendar una cita.`);
+const waUrl = `https://wa.me/${n.whatsapp}?text=${msg}`;
+const telUrl = `tel:${n.telefonoIntl}`;
+const mapaEmbed = `https://www.google.com/maps?q=${n.lat},${n.lng}&z=16&output=embed`;
+const hayEjemplos = n.servicios.some((s) => s.ejemplo);
+---
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{n.nombre} · {n.giro} en {n.zona}</title>
+<meta name="description" content={`${n.giro} en ${n.zona}. ${n.lema}`}>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7c86'/%3E%3Cpath d='M22 16c-6 0-9 4-9 10 0 8 4 11 5 18s2 6 4 6 3-4 4-9 3-6 6-6 4 1 6 6 2 9 4 9 3 1 4-6 5-10 5-18c0-6-3-10-9-10-4 0-6 2-10 2s-6-2-10-2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href={foto('dentista-tratamiento.webp')}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="demo" role="note">Propuesta de diseño. No es el sitio oficial de {n.nombre}.</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><span class="marca" aria-hidden="true"></span>{n.nombre}</a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn chico" href={telUrl}>Llamar</a>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="rating"><span class="estrellas" aria-hidden="true">★★★★★</span> {n.calificacion} en Google · {n.resenas} reseñas</p>
+      <h1>{n.titular}</h1>
+      <p class="lead">{n.giro} en {n.zona}. {n.lema}</p>
+      <div class="ctas">
+        <a class="btn wa" href={waUrl} target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        <a class="btn linea" href={telUrl}>Llamar al {n.telefono}</a>
+      </div>
+      <ul class="datos">
+        <li>Abierto 24 horas, según Google</li>
+        <li>{n.calle}, {n.zona}</li>
+      </ul>
+    </div>
+    <figure class="hero-foto">
+      <img src={foto('dentista-tratamiento.webp')} width="1200" height="796" alt="Dentista con lentes de aumento atendiendo a un paciente en el sillón">
+    </figure>
+  </div>
+</section>
+
+<section id="servicios" class="servicios">
+  <div class="wrap">
+    <p class="kicker">Servicios</p>
+    <h2>Atención dental para toda la familia</h2>
+    <p class="sub">Te revisamos, te explicamos qué encontramos y decidimos contigo el tratamiento.</p>
+    <ul class="grid">
+      {n.servicios.map((s) => (
+        <li class="serv">
+          <svg viewBox="0 0 48 48" aria-hidden="true" set:html={iconos[s.icono] ?? iconos.diente} />
+          <h3>{s.nombre}{s.ejemplo && <span class="tag">ejemplo</span>}</h3>
+          <p>{s.texto}</p>
+        </li>
+      ))}
+    </ul>
+    {hayEjemplos && <p class="nota">Los servicios marcados como ejemplo se confirman con la clínica antes de publicar.</p>}
+  </div>
+</section>
+
+<section id="visita" class="visita-pasos">
+  <div class="wrap pasos-in">
+    <figure class="pasos-foto">
+      <img src={foto('dentista-consultorio.webp')} width="1200" height="799" alt="Consultorio dental con sillón y equipo" loading="lazy">
+    </figure>
+    <div>
+      <p class="kicker">Tu visita</p>
+      <h2>Sin sorpresas</h2>
+      <ol class="pasos">
+        {n.proceso.map((p, i) => (
+          <li><span class="num">{i + 1}</span><div><h3>{p.titulo}</h3><p>{p.texto}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones" class="opiniones">
+  <div class="wrap">
+    <div class="op-head">
+      <div>
+        <p class="kicker">Opiniones</p>
+        <h2>Lo que dicen sus pacientes</h2>
+      </div>
+      <p class="big"><strong>{n.calificacion}</strong><span><span class="estrellas" aria-hidden="true">★★★★★</span><br>{n.resenas} reseñas en Google</span></p>
+    </div>
+    <div class="carrusel" tabindex="0" aria-label="Reseñas de Google">
+      {n.testimonios.map((t) => (
+        <blockquote class="cita">
+          <p>“{t.texto}”</p>
+          <footer><span class="estrellas" aria-hidden="true">★★★★★</span> {t.autor}</footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="agendar" class="agendar">
+  <div class="wrap ag-in">
+    <div>
+      <p class="kicker claro">Citas</p>
+      <h2>Agenda tu cita en un minuto</h2>
+      <p>Llena esto y se abre WhatsApp con tu mensaje listo para enviar. Si prefieres, llama al <a href={telUrl}>{n.telefono}</a>.</p>
+    </div>
+    <form id="form" class="form">
+      <label>Tu nombre<input id="paciente" name="paciente" autocomplete="name" placeholder="Ej. Ana López"></label>
+      <label>Motivo
+        <select id="motivo" name="motivo">
+          <option>Tengo dolor</option>
+          {n.servicios.map((s) => <option>{s.nombre}</option>)}
+        </select>
+      </label>
+      <label>Cuándo te gustaría
+        <select id="dia" name="dia">
+          <option>Lo antes posible</option><option>Entre semana por la mañana</option><option>Entre semana por la tarde</option><option>Fin de semana</option>
+        </select>
+      </label>
+      <a id="enviar" class="btn wa" href={waUrl} target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </form>
+  </div>
+</section>
+
+<section id="ubicacion" class="ubicacion">
+  <div class="wrap ub-in">
+    <div>
+      <p class="kicker">Ubicación</p>
+      <h2>Estamos en {n.zona}</h2>
+      <p class="dir">{n.direccion}</p>
+      <table class="horario">
+        <tbody>
+          {n.horario.map((h) => <tr><th scope="row">{h.dias}</th><td>{h.horas}</td></tr>)}
+        </tbody>
+      </table>
+      {n.accesibilidad?.length > 0 && <ul class="acceso">{n.accesibilidad.map((a) => <li>{a}</li>)}</ul>}
+      <div class="ctas">
+        <a class="btn" href={n.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn linea" href={telUrl}>{n.telefono}</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe src={mapaEmbed} title={`Mapa de ${n.nombre}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p><strong>{n.nombre}</strong> · {n.giro}</p>
+    <p>{n.direccion} · <a href={telUrl}>{n.telefono}</a></p>
+  </div>
+</footer>
+
+<a class="flotante" href={waUrl} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<style is:global>
+:root{color-scheme:light;--tinta:#0f2a33;--gris:#52646b;--menta:#0e7c86;--menta-osc:#0a5f67;--menta-clara:#e6f4f4;--fondo:#f7fafb;--linea:#dde7ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .45em;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.demo{background:var(--tinta);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca{width:30px;height:30px;border-radius:9px;background:var(--menta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M22 16c-6 0-9 4-9 10 0 8 4 11 5 18s2 6 4 6 3-4 4-9 3-6 6-6 4 1 6 6 2 9 4 9 3 1 4-6 5-10 5-18c0-6-3-10-9-10-4 0-6 2-10 2s-6-2-10-2z' fill='%23fff'/%3E%3C/svg%3E") center/80% no-repeat}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:500;color:var(--gris)}
+nav a:hover{color:var(--tinta)}
+@media (max-width:720px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--menta);color:#fff;font-weight:600;text-decoration:none;border:1px solid var(--menta);transition:background .15s,box-shadow .15s}
+.btn:hover{background:var(--menta-osc);box-shadow:0 6px 18px rgba(14,124,134,.25)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.carrusel:focus-visible{outline:3px solid #7cc7cd;outline-offset:3px}
+.btn.chico{min-height:42px;padding:0 18px}
+.btn.wa{background:#25d366;border-color:#25d366;color:#08311a}
+.btn.wa:hover{background:#1fbd5b;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+.btn.linea{background:#fff;color:var(--tinta);border-color:var(--linea)}
+.btn.linea:hover{background:var(--fondo);box-shadow:none}
+.kicker{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--menta);margin:0 0 10px}
+.kicker.claro{color:#a7e3e6}
+.hero{background:linear-gradient(180deg,var(--menta-clara),#fff)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px;padding-block:48px 56px}
+.rating{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:6px 14px;font-weight:500;font-size:14px;margin:0 0 20px;box-shadow:0 1px 2px rgba(15,42,51,.06)}
+.estrellas{color:#f2a900;letter-spacing:1px}
+.lead{font-size:19px;color:var(--gris);max-width:32em;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.datos{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--gris)}
+.datos li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--menta);margin-right:8px;vertical-align:middle}
+.hero-foto{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(15,42,51,.18);aspect-ratio:4/3}
+.hero-foto img{width:100%;height:100%;object-fit:cover}
+@media (max-width:800px){.hero-in{grid-template-columns:1fr;gap:24px;padding-top:20px}.hero-foto{order:-1;aspect-ratio:16/10}}
+section{padding-block:72px}
+.sub{font-size:18px;color:var(--gris);margin:0 0 32px;max-width:36em}
+.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.serv{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(15,42,51,.05)}
+.serv svg{width:46px;height:46px;fill:none;stroke:var(--menta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:var(--menta-clara);border-radius:12px;padding:8px;margin-bottom:14px}
+.serv p{margin:0;color:var(--gris);font-size:16px}
+.tag{font-size:12px;font-weight:600;background:#fff4e0;color:#8a5a00;border:1px solid #f3d9a6;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.nota{font-size:14px;color:var(--gris);margin:18px 0 0}
+.visita-pasos{background:var(--fondo)}
+.pasos-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.pasos-foto{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 14px 36px rgba(15,42,51,.12)}
+.pasos-foto img{width:100%;height:100%;object-fit:cover}
+.pasos{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:22px}
+.pasos li{display:flex;gap:16px}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--menta);color:#fff;font-weight:700;display:grid;place-items:center}
+.pasos h3{margin:4px 0 4px}
+.pasos p{margin:0;color:var(--gris)}
+@media (max-width:800px){.pasos-in{grid-template-columns:1fr}}
+.op-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.op-head h2{margin:0}
+.big{display:flex;align-items:center;gap:14px;margin:0}
+.big strong{font-size:56px;line-height:1;font-weight:700;color:var(--menta)}
+.big span{font-size:14px;line-height:1.5;color:var(--gris)}
+.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.cita{flex:0 0 min(88%,420px);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(15,42,51,.05)}
+.cita p{margin:0 0 16px;font-size:16px}
+.cita footer{font-weight:600;font-size:14px;color:var(--gris)}
+.agendar{background:var(--tinta);color:#fff}
+.ag-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ag-in p{font-size:18px;color:#c8d6da;margin:0}
+.ag-in p a{color:#fff;font-weight:600}
+.form{background:#fff;color:var(--tinta);border-radius:18px;padding:24px;display:grid;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input,.form select{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:0 14px;border:1px solid #c9d6da;border-radius:10px;background:#fff;color:var(--tinta)}
+@media (max-width:800px){.ag-in{grid-template-columns:1fr}}
+.ub-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.dir{font-size:18px;font-weight:600;margin:0 0 16px}
+.horario{border-collapse:collapse;margin:0 0 16px;width:100%;max-width:400px}
+.horario th,.horario td{text-align:left;padding:10px 0;border-bottom:1px solid var(--linea);font-weight:500}
+.horario td{text-align:right;font-weight:600}
+.acceso{list-style:none;padding:0;margin:0 0 24px;color:var(--gris);font-size:15px}
+.mapa{border-radius:18px;overflow:hidden;border:1px solid var(--linea);aspect-ratio:4/3;background:var(--fondo)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:800px){.ub-in{grid-template-columns:1fr}}
+.pie{background:var(--fondo);border-top:1px solid var(--linea);padding:28px 0 100px;font-size:15px;color:var(--gris)}
+.pie p{margin:4px 0}
+.flotante{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:6}
+.flotante svg{width:30px;height:30px}
+</style>
+
+<script is:inline define:vars={{ numero: n.whatsapp, nombre: n.nombre }}>
+{
+  // Arma el mensaje de WhatsApp con lo que escriben en el formulario.
+  const f = document.getElementById('form');
+  const btn = document.getElementById('enviar');
+  const armar = () => {
+    const quien = f.paciente.value.trim();
+    const texto = `Hola ${nombre}, quiero agendar una cita.${quien ? ` Soy ${quien}.` : ''} Motivo: ${f.motivo.value}. Cuándo: ${f.dia.value}.`;
+    btn.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  };
+  f.addEventListener('input', armar);
+  f.addEventListener('change', armar);
+  f.addEventListener('submit', (e) => { e.preventDefault(); armar(); });
+  armar();
+}
+</script>
+</body>
+</html>
